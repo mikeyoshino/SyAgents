@@ -1,15 +1,13 @@
 # SyAgents
 
-A centralized hub for custom AI agent personas, MCP tools, and deployment automation for .NET projects.
+A centralized hub for custom AI agent personas and deployment automation for .NET projects. Includes Jira/Confluence integration via Atlassian MCP.
 
 ## Structure
 
 ```
 SyAgents/
   Agents/           # AI persona configurations (PM, SWE, Tester)
-  Tools/            # Custom C# MCP servers
-    DotNetHelper/   # Build, test, and solution discovery
-    DbSchemaReader/ # SQL Server schema introspection
+  Tools/            # Custom MCP servers (add your own here)
   Docs/             # Templates and guides
   setup.ps1         # Windows deployment script
 ```
@@ -17,8 +15,7 @@ SyAgents/
 ## Quick Start (Windows)
 
 ```powershell
-# Clone and run setup
-git clone <repo-url> SyAgents
+git clone https://github.com/mikeyoshino/SyAgents.git
 cd SyAgents
 .\setup.ps1
 ```
@@ -26,8 +23,10 @@ cd SyAgents
 The setup script will:
 1. Verify prerequisites (Node.js, .NET SDK, Git, Claude CLI)
 2. Copy agent configs to `~/.claude/agents/`
-3. Build custom MCP tools
-4. Register MCP tools globally with Claude
+3. Build and register any custom MCP tools in `Tools/`
+4. Register the Atlassian MCP integration (Jira + Confluence)
+
+On first use, you will be prompted to authenticate with your Atlassian account.
 
 ## Agents
 
@@ -36,6 +35,10 @@ The setup script will:
 | Project Manager | `pm.json` | Read-only analysis, planning, Markdown reports |
 | Software Engineer | `swe.json` | Code implementation following Clean Architecture |
 | Integration Tester | `tester.json` | Test generation, execution, and failure analysis |
+
+## Jira Integration
+
+After setup, paste a Jira issue key (e.g. `PROJ-123`) or link into Claude Code and the agent can read the task details, acceptance criteria, and linked issues.
 
 ## Deploying to a Project
 
